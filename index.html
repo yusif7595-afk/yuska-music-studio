@@ -81,16 +81,45 @@ $('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let 
 $('export').onclick=async()=>{try{if(!window.JSZip)throw Error('JSZip kitabxanası yüklənmədi; internet bağlantısını yoxla.');$('export').disabled=true;msg('Pack hazırlanır...');let name=$('packName').value.trim()||'My BeaconChord Pack',id=slug($('packId').value),bp=new JSZip(),rp=new JSZip(),tracks=[],defs={};if(!id)throw Error('Pack ID boşdur.');for(let i=0;i<songs.length;i++){let n=i+1,nn=String(n).padStart(2,'0'),s=songs[i];tracks.push({id:n,title:s.title.trim(),artist:s.artist.trim(),duration:s.duration,tag:null});rp.file('sounds/yuska_music/track_'+nn+'.ogg',s.file);defs['yuska_music.track_'+nn]={category:'ui',sounds:[{name:'sounds/yuska_music/track_'+nn,stream:true}]}}let meta={format:'YuskaMusicSongPack',format_version:1,pack_id:id,name,tracks};bp.file('songpack.json',JSON.stringify(meta,null,2));let code='import { system } from "@minecraft/server";\nconst SONG_PACK = '+JSON.stringify({id,name,tracks},null,2)+';\nconst INSTANCE_ID=SONG_PACK.id+":"+Math.random().toString(36).slice(2,12);\nfunction publishCatalog(){try{const n=4,total=Math.ceil(SONG_PACK.tracks.length/n);system.sendScriptEvent("yuska_music:catalog",JSON.stringify({type:"hello",packId:SONG_PACK.id,instanceId:INSTANCE_ID,name:SONG_PACK.name,totalChunks:total}));for(let i=0;i<total;i++)system.sendScriptEvent("yuska_music:catalog",JSON.stringify({type:"chunk",packId:SONG_PACK.id,instanceId:INSTANCE_ID,name:SONG_PACK.name,totalChunks:total,index:i,tracks:SONG_PACK.tracks.slice(i*n,(i+1)*n)}))}catch(e){console.warn("[Song Pack] "+e)}}\npublishCatalog();system.runInterval(publishCatalog,100);\n';bp.file('scripts/register.js',code);rp.file('sounds/sound_definitions.json',JSON.stringify(defs,null,2));let iconData=icon||DEFAULT_ICON.buffer.slice(0);
 bp.file('pack_icon.png',iconData);rp.file('pack_icon.png',iconData);let bu=uuid(),bm=uuid(),bs=uuid(),ru=uuid(),rm=uuid();bp.file('manifest.json',JSON.stringify({format_version:2,header:{name:'[BP] BeaconChord Song Pack - '+name,description:'BeaconChord Song Pack metadata',uuid:bu,version:[1,0,0],min_engine_version:[1,26,70]},modules:[{type:'data',uuid:bm,version:[1,0,0]},{type:'script',language:'javascript',uuid:bs,entry:'scripts/register.js',version:[1,0,0]}],dependencies:[{uuid:ru,version:[1,0,0]},{module_name:'@minecraft/server',version:'2.6.0'}]},null,2));rp.file('manifest.json',JSON.stringify({format_version:2,header:{name:'[RP] BeaconChord Song Pack - '+name,description:'Audio files for BeaconChord Music',uuid:ru,version:[1,0,0],min_engine_version:[1,26,70]},modules:[{type:'resources',uuid:rm,version:[1,0,0]}]},null,2));let out=new JSZip();out.file('BeaconChord_BP.mcpack',await bp.generateAsync({type:'blob'}));out.file('BeaconChord_RP.mcpack',await rp.generateAsync({type:'blob'}));let blob=await out.generateAsync({type:'blob'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BeaconChord_SongPack_'+id+'.mcaddon';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);msg('Hazırdır: '+songs.length+' mahnı. Hər ixrac üçün yeni UUID-lər yaradıldı; BP öz RP-si ilə əlaqələndirildi. Minecraft-a import üçün BP + RP birlikdə paketləndi.')}catch(err){msg('İxrac xətası: '+err.message,true)}finally{$('export').disabled=!songs.length||songs.some(s=>!s.title.trim())}};
 
-// Minecraft-style click sound: keep minecraft_click.mp3 beside index.html.
-const minecraftClickSound = new Audio('./minecraft_click.mp3');
-minecraftClickSound.preload = 'auto';
-let clickSoundReady = false;
-minecraftClickSound.addEventListener('canplaythrough', () => { clickSoundReady = true; }, {once:true});
-document.addEventListener('click', event => {
-  const button = event.target.closest('button');
-  if (!button || button.disabled || !clickSoundReady) return;
-  minecraftClickSound.pause();
-  minecraftClickSound.currentTime = 0;
-  minecraftClickSound.play().catch(() => {});
+// Fast Minecraft click sound: use a preloaded pool so rapid taps can overlap.
+const clickSoundPool = Array.from({length:6}, () => {
+  const audio = new Audio('./minecraft_click.mp3');
+  audio.preload = 'auto';
+  audio.load();
+  return audio;
 });
+let clickSoundIndex = 0;
+function playMinecraftClick() {
+  // Pick the next ready/free player; otherwise rotate through the pool.
+  let chosen = null;
+  for (let i = 0; i < clickSoundPool.length; i++) {
+    const index = (clickSoundIndex + i) % clickSoundPool.length;
+    const candidate = clickSoundPool[index];
+    if (candidate.readyState >= 2 && (candidate.paused || candidate.ended)) {
+      chosen = candidate;
+      clickSoundIndex = (index + 1) % clickSoundPool.length;
+      break;
+    }
+  }
+  if (!chosen) {
+    chosen = clickSoundPool[clickSoundIndex];
+    clickSoundIndex = (clickSoundIndex + 1) % clickSoundPool.length;
+  }
+  try {
+    chosen.pause();
+    chosen.currentTime = 0;
+    const playback = chosen.play();
+    if (playback && typeof playback.catch === 'function') playback.catch(() => {});
+  } catch (_) {}
+}
+function handleMinecraftButtonSound(event) {
+  const button = event.target.closest && event.target.closest('button');
+  if (!button || button.disabled) return;
+  playMinecraftClick();
+}
+// pointerdown starts earlier than click on touch screens; click covers keyboard activation.
+document.addEventListener('pointerdown', handleMinecraftButtonSound, true);
+document.addEventListener('click', event => {
+  if (event.detail === 0) handleMinecraftButtonSound(event);
+}, true);
 </script></body></html>
