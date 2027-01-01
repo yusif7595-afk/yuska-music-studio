@@ -1,54 +1,56 @@
-🎵 BeaconChord Studio
+<div align="center">🎵 BeaconChord Studio
 
 Give Your World a Sound.
 
-BeaconChord Studio is a browser-based workspace for creating and managing custom Minecraft Bedrock music song packs.
+A creative browser-based studio for building custom Minecraft Bedrock music packs.
 
-Create your own soundtrack, organize tracks, customize pack information, and export your song pack — all from one place.
+""Website" (https://img.shields.io/badge/Website-BeaconChord-35B86B?style=for-the-badge)" (https://yusif7595-afk.github.io/yuska-music-studio/)
+""Platform" (https://img.shields.io/badge/Platform-Minecraft%20Bedrock-3C8527?style=for-the-badge)" (https://www.minecraft.net/)
+""Language" (https://img.shields.io/badge/Language-HTML%20%7C%20CSS%20%7C%20JS-222222?style=for-the-badge)" (#technology)
 
-🌐 Website: https://yusif7595-afk.github.io/yuska-music-studio/
+</div>---
 
----
+🌿 About the Project
+
+BeaconChord Studio is a creative tool designed to make custom Minecraft Bedrock music packs easier to create.
+
+Import audio, organize your tracks, customize your pack and export it for Minecraft.
 
 ✨ Features
 
-- 🎶 Import audio files such as MP3, OGG and WAV.
-- 📦 Create custom Minecraft Bedrock song packs.
-- 🖼️ Add a custom pack icon.
-- ✏️ Edit song titles and artist names.
-- 🗑️ Remove tracks from your collection.
-- 📂 Import compatible existing song packs.
-- 🔊 Preview audio tracks.
-- 🌍 Multilingual interface.
-- 📥 Export song packs as ".mcaddon" files.
-- 🎮 Minecraft-inspired interface.
+Feature| Description
+🎶 Audio Import| Import supported audio files
+🎨 Custom Icons| Add your own pack artwork
+✏️ Track Editor| Edit song titles and artists
+📦 Pack Creator| Generate custom song packs
+📂 Pack Import| Import compatible existing packs
+🔊 Audio Preview| Preview your tracks
+🌍 Languages| Multilingual interface
+📥 Export| Export as ".mcaddon"
 
-🚀 Getting Started
+🚀 Open BeaconChord Studio
 
-1. Open the "BeaconChord Studio website" (https://yusif7595-afk.github.io/yuska-music-studio/).
-2. Add your audio files.
-3. Customize your song pack information.
-4. Add an icon if you want.
-5. Export your song pack.
-6. Import the generated file into Minecraft Bedrock.
+<div align="center">Ready to create your soundtrack?
 
-🛠️ Built With
+"OPEN BEACONCHORD STUDIO →" (https://yusif7595-afk.github.io/yuska-music-studio/)
 
-- HTML
-- CSS
+</div>🛠️ Technology
+
+<a id="technology"></a>
+
+- HTML5
+- CSS3
 - JavaScript
 - JSZip
 - FFmpeg.wasm
 
 🔒 Privacy
 
-Audio processing and song pack generation are designed to happen locally in your browser.
+BeaconChord Studio is designed to process imported audio locally in the browser. Audio files are not intentionally uploaded to a BeaconChord server.
 
-Your imported audio files are not intentionally uploaded to a BeaconChord server.
+External libraries and fonts may require an internet connection.
 
-Some external libraries and fonts may require an internet connection.
-
-📁 Project Structure
+📁 Repository Structure
 
 beaconchord-studio/
 ├── index.html
@@ -56,19 +58,18 @@ beaconchord-studio/
 ├── BeaconChord_Music_V1.9.8.mcaddon
 └── README.md
 
-🎮 About BeaconChord
+🎮 Our Vision
 
-BeaconChord is a Minecraft-focused creative project built around music, customization and community creativity.
+We believe every Minecraft world deserves its own soundtrack.
 
-Our goal is to make custom Minecraft music experiences easier to create and share.
-
-📜 License & Credits
-
-Please respect the licenses and permissions of all third-party libraries and resources used in this project.
-
-Only distribute audio that you own or have permission to use.
+BeaconChord aims to bring more creativity and personalization to Minecraft Bedrock music experiences.
 
 ---
 
-BeaconChord Studio
-Create. Customize. Play. 🎵
+<div align="center">BEACONCHORD STUDIO
+
+Create. Customize. Play.
+
+🎵 Made for creative Minecraft worlds.
+
+</div>
