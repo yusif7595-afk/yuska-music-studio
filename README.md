@@ -1,26 +1,74 @@
-YUSKA MUSIC STUDIO — BETA
+🎵 BeaconChord Studio
 
-Files:
-- index.html: the Studio website (static, client-side)
-- Open index.html in a modern browser while connected to the internet.
-- JSZip is loaded from jsDelivr CDN. Audio and pack data are processed locally in the browser; they are not uploaded by this page.
+Give Your World a Sound.
 
-Features:
-- Create a Song Pack with a name and pack ID.
-- Add multiple OGG tracks.
-- Edit track titles and artist names; remove tracks.
-- Add a PNG pack icon.
-- Export a combined Song Pack .mcaddon (Behavior Pack + Resource Pack).
-- Re-open a previously exported Studio-format .mcaddon and edit its catalog.
+BeaconChord Studio is a browser-based workspace for creating and managing custom Minecraft Bedrock music song packs.
 
-Limits:
-- OGG is the supported audio input format.
-- This is a beta generator and has not yet been validated in Minecraft 1.26.70 / BDS.
-- Song Pack must be used with Yuska Music V1.9.7.
-- Only include audio you own or are authorized to use.
-- The Studio has not been published online. For GitHub Pages deployment, upload index.html to a repository and enable Pages for the chosen branch/folder.
+Create your own soundtrack, organize tracks, customize pack information, and export your song pack — all from one place.
 
-Generated Song Pack data format:
-- Behavior Pack contains songpack.json and scripts/register.js.
-- Resource Pack contains sounds/sound_definitions.json and sounds/yuska_music/track_NN.ogg.
-- The BP sends metadata chunks through system.sendScriptEvent("yuska_music:catalog", ...).
+🌐 Website: https://yusif7595-afk.github.io/yuska-music-studio/
+
+---
+
+✨ Features
+
+- 🎶 Import audio files such as MP3, OGG and WAV.
+- 📦 Create custom Minecraft Bedrock song packs.
+- 🖼️ Add a custom pack icon.
+- ✏️ Edit song titles and artist names.
+- 🗑️ Remove tracks from your collection.
+- 📂 Import compatible existing song packs.
+- 🔊 Preview audio tracks.
+- 🌍 Multilingual interface.
+- 📥 Export song packs as ".mcaddon" files.
+- 🎮 Minecraft-inspired interface.
+
+🚀 Getting Started
+
+1. Open the "BeaconChord Studio website" (https://yusif7595-afk.github.io/yuska-music-studio/).
+2. Add your audio files.
+3. Customize your song pack information.
+4. Add an icon if you want.
+5. Export your song pack.
+6. Import the generated file into Minecraft Bedrock.
+
+🛠️ Built With
+
+- HTML
+- CSS
+- JavaScript
+- JSZip
+- FFmpeg.wasm
+
+🔒 Privacy
+
+Audio processing and song pack generation are designed to happen locally in your browser.
+
+Your imported audio files are not intentionally uploaded to a BeaconChord server.
+
+Some external libraries and fonts may require an internet connection.
+
+📁 Project Structure
+
+beaconchord-studio/
+├── index.html
+├── minecraft_click.mp3
+├── BeaconChord_Music_V1.9.8.mcaddon
+└── README.md
+
+🎮 About BeaconChord
+
+BeaconChord is a Minecraft-focused creative project built around music, customization and community creativity.
+
+Our goal is to make custom Minecraft music experiences easier to create and share.
+
+📜 License & Credits
+
+Please respect the licenses and permissions of all third-party libraries and resources used in this project.
+
+Only distribute audio that you own or have permission to use.
+
+---
+
+BeaconChord Studio
+Create. Customize. Play. 🎵
