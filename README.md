@@ -76,7 +76,7 @@ beaconchord-studio/
 ├── minecraft_click.mp3
 ├── BeaconChord_Music_V1.9.8.mcaddon
 └── README.md
-
+```
 ## 🌍 Our Vision
 
 Music brings Minecraft worlds to life.
