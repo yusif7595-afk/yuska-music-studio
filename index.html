@@ -6,6 +6,8 @@
 <section class="card"><h2>İxrac</h2><p class="hint">Hər ixracda bütün UUID-lər yenidən yaradılır. BP öz RP-sini dependency ilə tanıyır; BP aktivləşdiriləndə uyğun RP tələb olunur. Müxtəlif Song Pack-lər bir-birindən asılı deyil. Əsas Yuska Music ayrıca aktiv olmalıdır. Yalnız özünə məxsus və ya istifadəsinə icazən olan audio fayllarını əlavə et.</p><button id="export" disabled>Song Pack yarat (.mcaddon)</button><button id="clear" class="secondary">Təmizlə</button><p id="status" class="status hidden"></p></section><div class="foot">Yuska Music Studio · Beta · Local browser processing</div></main>
 <script>
 const $=x=>document.getElementById(x);let songs=[],icon=null,iconURL=null,ffmpeg=null,ffmpegReady=null;
+// Keep conversion feedback beside the file picker so it is immediately visible.
+document.querySelector('.drop').appendChild($('status'));
 const uuid=()=> 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{let r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
 const slug=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,48)||'song-pack';
 function msg(t,e=false){$('status').textContent=t;$('status').classList.remove('hidden','err');if(e)$('status').classList.add('err')}
@@ -17,7 +19,15 @@ async function convertToOgg(file){
  if(file.name.toLowerCase().endsWith('.ogg'))return file;
  if(!window.FFmpegWASM)throw Error('Audio konvertoru yüklənmədi. İnternet bağlantısını yoxla.');
  if(!ffmpeg){ffmpeg=new FFmpegWASM.FFmpeg();ffmpeg.on('log',({message})=>console.log('[FFmpeg]',message));}
- if(!ffmpegReady)ffmpegReady=ffmpeg.load({coreURL:'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.js',wasmURL:'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.wasm'});
+ if(!ffmpegReady){
+  ffmpeg.on('progress',({progress})=>msg('MP3 çevrilir... '+Math.round(progress*100)+'%'));
+  ffmpegReady=(async()=>{
+   const base='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
+   async function asBlob(url,type){const response=await fetch(url);if(!response.ok)throw Error('FFmpeg faylı yüklənmədi: '+response.status);return URL.createObjectURL(new Blob([await response.arrayBuffer()],{type}));}
+   const [coreURL,wasmURL]=await Promise.all([asBlob(base+'/ffmpeg-core.js','text/javascript'),asBlob(base+'/ffmpeg-core.wasm','application/wasm')]);
+   await ffmpeg.load({coreURL,wasmURL});
+  })();
+ }
  await ffmpegReady;
  const input='input_'+Date.now()+'_'+Math.random().toString(36).slice(2)+'.'+(file.name.split('.').pop()||'audio'),output=input+'.ogg';
  await ffmpeg.writeFile(input,new Uint8Array(await file.arrayBuffer()));
