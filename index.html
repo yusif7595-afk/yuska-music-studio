@@ -24,8 +24,12 @@ async function convertToOgg(file){
   ffmpegReady=(async()=>{
    const base='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
    async function asBlob(url,type){const response=await fetch(url);if(!response.ok)throw Error('FFmpeg faylı yüklənmədi: '+response.status);return URL.createObjectURL(new Blob([await response.arrayBuffer()],{type}));}
-   const [coreURL,wasmURL]=await Promise.all([asBlob(base+'/ffmpeg-core.js','text/javascript'),asBlob(base+'/ffmpeg-core.wasm','application/wasm')]);
-   await ffmpeg.load({coreURL,wasmURL});
+   const [coreURL,wasmURL,workerURL]=await Promise.all([
+    asBlob(base+'/ffmpeg-core.js','text/javascript'),
+    asBlob(base+'/ffmpeg-core.wasm','application/wasm'),
+    asBlob('https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/814.ffmpeg.js','text/javascript')
+   ]);
+   await ffmpeg.load({coreURL,wasmURL,workerURL});
   })();
  }
  await ffmpegReady;
